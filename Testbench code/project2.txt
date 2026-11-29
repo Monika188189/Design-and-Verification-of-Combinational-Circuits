@@ -1,0 +1,45 @@
+// Code your testbench here
+// or browse Examples
+`timescale 1ns/1ps
+
+module tb_decoder;
+
+reg [2:0] A;
+reg en;
+wire [7:0] Y;
+
+integer i;
+
+decoder3to8 uut(
+    .A(A),
+    .en(en),
+    .Y(Y)
+);
+
+initial begin
+
+    $dumpfile("dump.vcd");
+    $dumpvars(0, tb_decoder);
+
+    // Enable ON
+    en = 1'b1;
+
+    for(i = 0; i < 8; i = i + 1) begin
+        A = i;
+        #10;
+
+        $display("Enable=%b A=%b Y=%b", en, A, Y);
+    end
+
+    // Enable OFF
+    en = 1'b0;
+    A = 3'b101;
+    #10;
+
+    $display("Enable=%b A=%b Y=%b", en, A, Y);
+
+    $finish;
+
+end
+
+endmodule

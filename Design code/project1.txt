@@ -1,0 +1,46 @@
+// Code your design here
+module mux2to1(
+    input a, b, sel,
+    output reg y
+);
+
+always @(*) begin
+    case(sel)
+        1'b0: y = a;
+        1'b1: y = b;
+        default: y = 1'b0;
+    endcase
+end
+
+endmodule
+
+
+module mux16to1(
+    input [15:0] I,
+    input [3:0] S,
+    output Y
+);
+
+wire [7:0] w1;
+wire [3:0] w2;
+wire [1:0] w3;
+
+genvar i;
+
+generate
+    for(i=0; i<8; i=i+1) begin
+        mux2to1 m1(I[2*i], I[2*i+1], S[0], w1[i]);
+    end
+
+    for(i=0; i<4; i=i+1) begin
+        mux2to1 m2(w1[2*i], w1[2*i+1], S[1], w2[i]);
+    end
+
+    for(i=0; i<2; i=i+1) begin
+        mux2to1 m3(w2[2*i], w2[2*i+1], S[2], w3[i]);
+    end
+endgenerate
+
+mux2to1 m4(w3[0], w3[1], S[3], Y);
+
+endmodule

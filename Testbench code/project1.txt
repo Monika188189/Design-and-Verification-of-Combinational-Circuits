@@ -1,0 +1,34 @@
+// Code your testbench here
+// or browse Examples
+module tb_mux16to1;
+
+reg [15:0] I;
+reg [3:0] S;
+wire Y;
+
+mux16to1 uut(
+    .I(I),
+    .S(S),
+    .Y(Y)
+);
+
+integer i;
+
+initial begin
+  $dumpfile("dump.vcd");
+  $dumpvars(0, tb_mux16to1);
+
+    I = 16'b1010101010101010;
+
+    for(i = 0; i < 16; i = i + 1) begin
+        S = i;
+        #10;
+
+        $display("S=%b, Output Y=%b", S, Y);
+    end
+
+    $finish;
+
+end
+
+endmodule
